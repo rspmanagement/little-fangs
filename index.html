@@ -38,15 +38,15 @@ const wrong = m => { load.style.display = 'flex'; load.style.opacity = 1; say.te
 for (const e of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(e, x => x.preventDefault());
 document.addEventListener('touchmove', x => x.preventDefault(), { passive: false });
 const script = document.createElement('script');
-script.src = '0906a9ce1f09048ba003b14d8ea82b40.loader.js';
+script.src = '7aca7c40ef4a37614ff3ea09fc3bb34f.loader.js';
 script.onerror = () => wrong('The game could not be downloaded. Check the internet and open this page again.');
-const sets = [['68b43449bef3a8e2923cbb1e9c02cea9.part1.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part2.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part3.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part4.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part5.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part6.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part7.bin'], ['f03deb5d4bf606310ea29e57433a1cce.part1.bin', 'f03deb5d4bf606310ea29e57433a1cce.part2.bin']], size = 64700461; let got = 0;
+const sets = [['19025235532d78e3a5707bab51139d4f.part1.bin', '19025235532d78e3a5707bab51139d4f.part2.bin', '19025235532d78e3a5707bab51139d4f.part3.bin', '19025235532d78e3a5707bab51139d4f.part4.bin', '19025235532d78e3a5707bab51139d4f.part5.bin', '19025235532d78e3a5707bab51139d4f.part6.bin', '19025235532d78e3a5707bab51139d4f.part7.bin'], ['baa7428f25a85f1ef927f5fbc77210f8.part1.bin', 'baa7428f25a85f1ef927f5fbc77210f8.part2.bin']], size = 67954167; let got = 0;
 const piece = async p => { const r = await fetch(p); if (!r.ok) throw p; const read = r.body.getReader(), out = []; for (;;) { const { done, value } = await read.read(); if (done) return new Blob(out); out.push(value); got += value.length; fill.style.width = Math.min(80, Math.round(80 * got / size)) + '%'; } };
 const join = async parts => URL.createObjectURL(new Blob(await Promise.all(parts.map(piece))));
 script.onload = async () => { let urls; try { urls = await Promise.all(sets.map(join)); } catch (e) { return wrong('The game could not be downloaded. Check the internet and open this page again.'); } start(...urls); };
 const start = (dataUrl, codeUrl) => createUnityInstance(canvas, {
-  cacheControl: () => 'no-store', dataUrl: dataUrl, frameworkUrl: '59a4843cc7c3406e960846222dbbe6e9.framework.js.unityweb', codeUrl: codeUrl,
-  streamingAssetsUrl: 'StreamingAssets', companyName: "Playtest", productName: "Little Fangs", productVersion: "0.3.0",
+  cacheControl: () => 'no-store', dataUrl: dataUrl, frameworkUrl: 'e47241ae27ae8b25f79662e3deb26a41.framework.js.unityweb', codeUrl: codeUrl,
+  streamingAssetsUrl: '.', companyName: "Playtest", productName: "Little Fangs", productVersion: "0.4.0",
   autoSyncPersistentDataPath: true, matchWebGLToCanvasSize: true, devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2), showBanner: (m, kind) => { if (kind === 'error') wrong(m); }
 }, k => { fill.style.width = Math.round(80 + k * 20) + '%'; }).then(() => { load.style.opacity = 0; setTimeout(() => load.style.display = 'none', 400); }).catch(m => wrong('The game could not start: ' + m));
 document.body.appendChild(script);
