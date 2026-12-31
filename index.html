@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little Fangs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Little Fangs">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#2a1b47">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html, body { margin: 0; height: 100%; background: #2a1b47; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; font-family: ui-rounded, -apple-system, system-ui, sans-serif; color: #fff4e2; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#game { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+#load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #2a1b47; text-align: center; padding: 24px; transition: opacity .4s; }
+#load img { width: 132px; height: 132px; border-radius: 30px; }
+#load h1 { margin: 0; font-size: 30px; }
+#bar { width: 240px; height: 16px; border-radius: 8px; background: #ffffff2e; overflow: hidden; }
+#fill { width: 0; height: 100%; border-radius: 8px; background: #ffc845; transition: width .2s; }
+#say { min-height: 44px; max-width: 300px; font-size: 16px; line-height: 1.4; opacity: .85; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="load"><img src="icon-180.png" alt=""><h1>Little Fangs</h1><div id="bar"><div id="fill"></div></div><div id="say">Loading. The first time takes a little while.</div></div>
+<script>
+      // Newer Safari can pause game code half way (JSPI). Unity 6000.7 calls it from touches, where it is not allowed, and stops.
+      // Hiding it makes Unity take the path it uses for browsers without it.
+      try { delete WebAssembly.promising; delete WebAssembly.Suspending; } catch (e) { }
+      if (WebAssembly.promising) { WebAssembly.promising = undefined; WebAssembly.Suspending = undefined; }
+
+const canvas = document.getElementById('game'), load = document.getElementById('load'), fill = document.getElementById('fill'), say = document.getElementById('say');
+const wrong = m => { load.style.display = 'flex'; load.style.opacity = 1; say.textContent = m; };
+for (const e of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(e, x => x.preventDefault());
+document.addEventListener('touchmove', x => x.preventDefault(), { passive: false });
+const script = document.createElement('script');
+script.src = '0906a9ce1f09048ba003b14d8ea82b40.loader.js';
+script.onerror = () => wrong('The game could not be downloaded. Check the internet and open this page again.');
+const sets = [['68b43449bef3a8e2923cbb1e9c02cea9.part1.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part2.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part3.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part4.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part5.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part6.bin', '68b43449bef3a8e2923cbb1e9c02cea9.part7.bin'], ['f03deb5d4bf606310ea29e57433a1cce.part1.bin', 'f03deb5d4bf606310ea29e57433a1cce.part2.bin']], size = 64700461; let got = 0;
+const piece = async p => { const r = await fetch(p); if (!r.ok) throw p; const read = r.body.getReader(), out = []; for (;;) { const { done, value } = await read.read(); if (done) return new Blob(out); out.push(value); got += value.length; fill.style.width = Math.min(80, Math.round(80 * got / size)) + '%'; } };
+const join = async parts => URL.createObjectURL(new Blob(await Promise.all(parts.map(piece))));
+script.onload = async () => { let urls; try { urls = await Promise.all(sets.map(join)); } catch (e) { return wrong('The game could not be downloaded. Check the internet and open this page again.'); } start(...urls); };
+const start = (dataUrl, codeUrl) => createUnityInstance(canvas, {
+  cacheControl: () => 'no-store', dataUrl: dataUrl, frameworkUrl: '59a4843cc7c3406e960846222dbbe6e9.framework.js.unityweb', codeUrl: codeUrl,
+  streamingAssetsUrl: 'StreamingAssets', companyName: "Playtest", productName: "Little Fangs", productVersion: "0.3.0",
+  autoSyncPersistentDataPath: true, matchWebGLToCanvasSize: true, devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2), showBanner: (m, kind) => { if (kind === 'error') wrong(m); }
+}, k => { fill.style.width = Math.round(80 + k * 20) + '%'; }).then(() => { load.style.opacity = 0; setTimeout(() => load.style.display = 'none', 400); }).catch(m => wrong('The game could not start: ' + m));
+document.body.appendChild(script);
+</script>
+</body>
+</html>

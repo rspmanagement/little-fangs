@@ -1,0 +1,1 @@
+{ "name": "Little Fangs", "short_name": "Little Fangs", "start_url": "./index.html", "scope": "./", "display": "fullscreen", "background_color": "#2a1b47", "theme_color": "#2a1b47", "icons": [{ "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }] }
