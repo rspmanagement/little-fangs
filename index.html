@@ -38,9 +38,9 @@ const wrong = m => { load.style.display = 'flex'; load.style.opacity = 1; say.te
 for (const e of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(e, x => x.preventDefault());
 document.addEventListener('touchmove', x => x.preventDefault(), { passive: false });
 const script = document.createElement('script');
-script.src = '7aca7c40ef4a37614ff3ea09fc3bb34f.loader.js';
+script.src = '1840963ab3641cb3a38e5c7ed002414d.loader.js';
 script.onerror = () => wrong('The game could not be downloaded. Check the internet and open this page again.');
-const sets = [['19025235532d78e3a5707bab51139d4f.part1.bin', '19025235532d78e3a5707bab51139d4f.part2.bin', '19025235532d78e3a5707bab51139d4f.part3.bin', '19025235532d78e3a5707bab51139d4f.part4.bin', '19025235532d78e3a5707bab51139d4f.part5.bin', '19025235532d78e3a5707bab51139d4f.part6.bin', '19025235532d78e3a5707bab51139d4f.part7.bin'], ['baa7428f25a85f1ef927f5fbc77210f8.part1.bin', 'baa7428f25a85f1ef927f5fbc77210f8.part2.bin']], size = 67954167; let got = 0;
+const sets = [['e717b30f453aed7d975b0a8ba965b9f1.part1.bin', 'e717b30f453aed7d975b0a8ba965b9f1.part2.bin', 'e717b30f453aed7d975b0a8ba965b9f1.part3.bin', 'e717b30f453aed7d975b0a8ba965b9f1.part4.bin', 'e717b30f453aed7d975b0a8ba965b9f1.part5.bin', 'e717b30f453aed7d975b0a8ba965b9f1.part6.bin', 'e717b30f453aed7d975b0a8ba965b9f1.part7.bin'], ['76ecf60afd3fe0f5171e947d19aece06.part1.bin', '76ecf60afd3fe0f5171e947d19aece06.part2.bin']], size = 67954520; let got = 0;
 const piece = async p => { const r = await fetch(p); if (!r.ok) throw p; const read = r.body.getReader(), out = []; for (;;) { const { done, value } = await read.read(); if (done) return new Blob(out); out.push(value); got += value.length; fill.style.width = Math.min(80, Math.round(80 * got / size)) + '%'; } };
 const join = async parts => URL.createObjectURL(new Blob(await Promise.all(parts.map(piece))));
 script.onload = async () => { let urls; try { urls = await Promise.all(sets.map(join)); } catch (e) { return wrong('The game could not be downloaded. Check the internet and open this page again.'); } start(...urls); };
